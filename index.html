@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCart | Smart Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">Nova<span>Cart.</span></a>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products...">
+        <button onclick="searchProducts()">⌕</button>
+    </div>
+
+    <div class="nav-actions">
+        <button onclick="toggleTheme()" title="Change theme">🌙</button>
+        <button onclick="showWishlist()">❤️ <span id="wishCount">0</span></button>
+        <button onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+        <button id="loginBtn" onclick="openAuth()">Login</button>
+        <button id="logoutBtn" onclick="logout()" hidden>Logout</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO NOVACART</p>
+        <h1>Discover Your<br><span>Perfect Style.</span></h1>
+        <p>Shop smarter. Live better. Find everything you love in one place.</p>
+        <button class="primary-btn" onclick="scrollToProducts()">
+            Shop Now →
+        </button>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Shopping store">
+    </div>
+</section>
+
+<section class="features">
+    <div>🚚 <b>Free Delivery</b><small>On orders above ₹999</small></div>
+    <div>🔒 <b>Secure Shopping</b><small>Safe shopping experience</small></div>
+    <div>↩️ <b>Easy Returns</b><small>7-day return policy</small></div>
+    <div>💎 <b>Best Deals</b><small>Exclusive offers</small></div>
+</section>
+
+<main class="shop-section" id="productsSection">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">OUR COLLECTION</p>
+            <h2>Explore Products</h2>
+        </div>
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="filterCategory('All',this)">All</button>
+        <button class="category" onclick="filterCategory('Electronics',this)">Electronics</button>
+        <button class="category" onclick="filterCategory('Fashion',this)">Fashion</button>
+        <button class="category" onclick="filterCategory('Accessories',this)">Accessories</button>
+        <button class="category" onclick="filterCategory('Home',this)">Home</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <section class="recent-section" id="recentSection" hidden>
+        <h2>Recently Viewed 👀</h2>
+        <div class="product-grid" id="recentGrid"></div>
+    </section>
+
+</main>
+
+<section class="newsletter">
+    <h2>Get Exclusive Offers!</h2>
+    <p>Subscribe and stay updated with our latest deals.</p>
+    <form onsubmit="subscribe(event)">
+        <input type="email" placeholder="Enter your email" required>
+        <button class="primary-btn">Subscribe</button>
+    </form>
+</section>
+
+<footer>
+    <h2>NovaCart.</h2>
+    <p>Smart Shopping. Better Living.</p>
+    <p>© 2026 NovaCart. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div class="modal" id="authModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal('authModal')">×</button>
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p id="authDescription">Login to continue shopping.</p>
+
+        <form id="authForm">
+            <input type="text" id="authName" placeholder="Your Name" hidden>
+            <input type="email" id="authEmail" placeholder="Email Address" required>
+            <input type="password" id="authPassword" placeholder="Password" required minlength="6">
+            <button class="primary-btn full-btn" id="authSubmit">Login</button>
+        </form>
+
+        <p class="switch-text">
+            <span id="switchLabel">New here?</span>
+            <a href="#" onclick="switchAuth(event)">Create Account</a>
+        </p>
+        <p id="authMessage" class="message"></p>
+    </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+    <div class="modal-box large-box">
+        <button class="close" onclick="closeModal('cartModal')">×</button>
+        <h2>🛒 Your Shopping Cart</h2>
+        <div id="cartItems"></div>
+
+        <div class="coupon">
+            <input id="couponInput" placeholder="Enter coupon code">
+            <button onclick="applyCoupon()">Apply</button>
+        </div>
+        <p id="couponMessage"></p>
+
+        <div class="total">
+            <p>Subtotal: <span id="subtotal">₹0</span></p>
+            <p>Discount: <span id="discount">₹0</span></p>
+            <h3>Total: <span id="total">₹0</span></h3>
+        </div>
+        <button class="primary-btn full-btn" onclick="checkout()">Proceed to Checkout →</button>
+    </div>
+</div>
+
+<!-- PRODUCT QUICK VIEW -->
+<div class="modal" id="quickModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal('quickModal')">×</button>
+        <div id="quickContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
